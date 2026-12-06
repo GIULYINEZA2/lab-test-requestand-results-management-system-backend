@@ -9,6 +9,7 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import java.util.UUID;
 import java.util.List;
+import java.util.ArrayList;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Table;
 import jakarta.persistence.JoinTable;
@@ -29,7 +30,7 @@ public class Technician {
 
     @ManyToMany
     @JoinTable(name = "technician_lab_section", joinColumns = @JoinColumn(name = "technician_id"), inverseJoinColumns = @JoinColumn(name = "lab_section_id"))
-    private List<LabSection> labSections;
+    private List<LabSection> labSections = new ArrayList<>(); // icyo twa fixinze: starts empty instead of null
 
     public UUID getId() {
         return id;
